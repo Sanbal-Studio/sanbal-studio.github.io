@@ -40,11 +40,13 @@ curl https://sanbal.me/api/apps.json
 
 ## Deployment
 
-운영 사이트는 Cloudflare Worker `sanbal-studio`에서 https://sanbal.me 로 제공합니다.
-로컬에서는 Cloudflare 로그인 후 `pnpm build && npx --yes cf@1.1.0 deploy ./dist`로 배포합니다.
+운영 사이트 https://sanbal.me 는 Cloudflare Workers Builds에서 GitHub 저장소의 `main` 브랜치를 연결해 배포합니다.
+기존 Worker `sanbal-studio`의 Settings → Builds에서 다음과 같이 설정합니다.
 
-`main`에 push하면 `.github/workflows/pages.yml`이 사이트를 빌드합니다.
-Worker 자동 배포에는 Actions secret `CLOUDFLARE_API_TOKEN`과 variable `CLOUDFLARE_ACCOUNT_ID`가 필요합니다.
-토큰이 없으면 Worker 배포를 건너뛰고 경고를 표시합니다.
+- Production branch: `main`
+- Root directory: `/`
+- Build command: `pnpm run build`
+- Deploy command: `npx --yes cf@1.1.0 deploy ./dist`
 
-GitHub Pages는 기존 앱을 위해 JSON API와 정적 파일을 유지하고 HTML 페이지는 새 도메인의 같은 경로로 연결합니다.
+GitHub Actions의 `.github/workflows/pages.yml`은 기존 앱을 위해 GitHub Pages에 JSON API와 정적 파일을 유지하고 HTML 페이지를 새 도메인의 같은 경로로 연결합니다.
+Cloudflare 배포용 인증 정보는 GitHub에 저장할 필요가 없습니다.
