@@ -22,7 +22,7 @@ Astro 기반 Sanbal Studio 사이트 프로젝트입니다.
 공개 중인 Sanbal Studio 앱 목록은 아래 정적 JSON API로 조회할 수 있습니다. `comingSoon` 상태의 앱은 포함하지 않습니다.
 
 ```sh
-curl https://sanbal-studio.github.io/api/apps.json
+curl https://sanbal.me/api/apps.json
 ```
 
 ```json
@@ -30,7 +30,7 @@ curl https://sanbal-studio.github.io/api/apps.json
   "apps": [
     {
       "name": "Picmory",
-      "iconUrl": "https://sanbal-studio.github.io/assets/apps/picmory/icon.png",
+      "iconUrl": "https://sanbal.me/assets/apps/picmory/icon.png",
       "appstoreUrl": "https://apps.apple.com/kr/app/picmory/id6476240673",
       "playstoreUrl": ""
     }
@@ -40,7 +40,11 @@ curl https://sanbal-studio.github.io/api/apps.json
 
 ## Deployment
 
-GitHub Pages는 GitHub Actions를 Source로 사용합니다.
+운영 사이트는 Cloudflare Worker `sanbal-studio`에서 https://sanbal.me 로 제공합니다.
+로컬에서는 Cloudflare 로그인 후 `pnpm build && npx --yes cf@1.1.0 deploy ./dist`로 배포합니다.
 
-- `main` 브랜치에 push되면 `.github/workflows/pages.yml`이 `pnpm build`를 실행합니다.
-- 빌드 산출물인 `dist/`가 Pages artifact로 업로드되고 GitHub Pages에 배포됩니다.
+`main`에 push하면 `.github/workflows/pages.yml`이 사이트를 빌드합니다.
+Worker 자동 배포에는 Actions secret `CLOUDFLARE_API_TOKEN`과 variable `CLOUDFLARE_ACCOUNT_ID`가 필요합니다.
+토큰이 없으면 Worker 배포를 건너뛰고 경고를 표시합니다.
+
+GitHub Pages는 기존 앱을 위해 JSON API와 정적 파일을 유지하고 HTML 페이지는 새 도메인의 같은 경로로 연결합니다.

@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy studio site
 
 on:
   push:
@@ -43,6 +43,25 @@ jobs:
       - name: Build site
         run: pnpm build
 
+      - name: Deploy to Cloudflare Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::Worker deployment skipped. Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID."
+          else
+            npx --yes cf@1.1.0 deploy ./dist
+          fi
+
+      - name: Redirect legacy Pages URLs while preserving API and assets
+        run: |
+          find dist -name index.html | while read -r file; do
+            path=${file#dist}
+            url="https://sanbal.me${path%index.html}"
+            printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=%s"><link rel="canonical" href="%s"><a href="%s">Sanbal Studio</a>' "$url" "$url" "$url" > "$file"
+          done
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
@@ -56,6 +75,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy studio site
         id: deployment
         uses: actions/deploy-pages@v5

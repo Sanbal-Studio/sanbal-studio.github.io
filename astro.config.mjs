@@ -4,7 +4,7 @@ import mdx from '@astrojs/mdx';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://sanbal-studio.github.io',
+  site: 'https://sanbal.me',
   integrations: [mdx()],
 });
 

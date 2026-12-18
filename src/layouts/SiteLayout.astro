@@ -8,8 +8,8 @@ interface Props {
 }
 
 const { title, description, image = '/favicon.svg' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://sanbal-studio.github.io');
-const socialImage = new URL(image, Astro.site ?? 'https://sanbal-studio.github.io');
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://sanbal.me');
+const socialImage = new URL(image, Astro.site ?? 'https://sanbal.me');
 const fullTitle = title === studio.name ? title : `${title} | ${studio.name}`;
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isAppsPage = pathname.startsWith('/apps/');

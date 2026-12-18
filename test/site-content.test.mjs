@@ -161,8 +161,8 @@ describe('Sanbal Studio site content contract', () => {
 
   it('links Picmory details to the site legal pages', () => {
     const detail = readFileSync(new URL('src/content/apps/picmory/detail.mdx', root), 'utf8');
-    assert.ok(detail.includes('[이용약관 보기](https://sanbal-studio.github.io/apps/picmory/terms)'));
-    assert.ok(detail.includes('[개인정보처리방침 보기](https://sanbal-studio.github.io/apps/picmory/privacy)'));
+    assert.ok(detail.includes('[이용약관 보기](https://sanbal.me/apps/picmory/terms)'));
+    assert.ok(detail.includes('[개인정보처리방침 보기](https://sanbal.me/apps/picmory/privacy)'));
     assert.doesNotMatch(detail, /notion\.(?:site|so)/);
   });
 
